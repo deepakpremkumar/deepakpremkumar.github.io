@@ -24,26 +24,40 @@ document.addEventListener('DOMContentLoaded', function () {
 // Figure viewer: click a figure to see it full size. Arrows (or arrow keys) step through
 // that paper's figures; click the background, the x, or press Esc to close.
 function openFigures(links, start) {
-  var n = start;
+  var n = start, many = links.length > 1;
   var box = document.createElement('div');
   box.className = 'lightbox';
+  var dots = '';
+  for (var i = 0; i < links.length; i++) dots += '<span></span>';
   box.innerHTML = '<button type="button" class="close" aria-label="Close">&times;</button>' +
-    (links.length > 1 ? '<button type="button" class="nav prev" aria-label="Previous figure">&#8249;</button><button type="button" class="nav next" aria-label="Next figure">&#8250;</button>' : '') +
-    '<img alt=""><p></p>';
+    '<img alt=""><p></p>' +
+    (many ? '<div class="pager"><button type="button" class="nav prev" aria-label="Previous figure">&#8249;</button>' +
+      '<div class="dots">' + dots + '</div>' +
+      '<button type="button" class="nav next" aria-label="Next figure">&#8250;</button></div>' : '');
   var img = box.querySelector('img'), cap = box.querySelector('p');
   function show() {
     img.src = links[n].href;
     var c = links[n].parentNode.querySelector('figcaption');
-    cap.textContent = (c ? c.textContent : '') + (links.length > 1 ? '  (' + (n + 1) + ' of ' + links.length + ')' : '');
+    cap.textContent = c ? c.textContent : '';
+    box.querySelectorAll('.dots span').forEach(function (d, i) { d.className = i === n ? 'on' : ''; });
   }
   function step(d) { n = (n + d + links.length) % links.length; show(); }
   function close() { box.remove(); document.removeEventListener('keydown', key); }
   function key(k) { if (k.key === 'Escape') close(); if (k.key === 'ArrowRight') step(1); if (k.key === 'ArrowLeft') step(-1); }
   box.addEventListener('click', function (e) {
-    if (e.target.classList.contains('prev')) return step(-1);
-    if (e.target.classList.contains('next')) return step(1);
-    if (e.target === img) return;
+    if (e.target.closest('.prev')) return step(-1);
+    if (e.target.closest('.next')) return step(1);
+    if (e.target === img || e.target.closest('.pager')) return;
     close();
+  });
+  // Swipe left/right on phones and tablets to change figures
+  var x0 = null, y0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null || !many) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    x0 = null;
   });
   document.addEventListener('keydown', key);
   show();
