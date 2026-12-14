@@ -1,0 +1,240 @@
+/* Site style: white top bar, Montserrat headings, Roboto text, blue links */
+:root {
+  --text: #2b2b2b;
+  --muted: #707070;
+  --link: #1565c0;
+  --link-hover: #0d47a1;
+  --nav: #2c4a6b;
+  --rule: #e6e6e6;
+  --soft: #f5f7fa;
+  --pill: #cfdcf0;
+  --bg: #ffffff;
+  --bar-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, .08);
+}
+
+/* Dark mode colors (switched by the moon/sun button in the top bar) */
+[data-theme="dark"] {
+  --text: #e3e6ea;
+  --muted: #a3a9b1;
+  --link: #6fb1ff;
+  --link-hover: #a5cdff;
+  --nav: #c5d2e0;
+  --rule: #33373d;
+  --soft: #1f242b;
+  --pill: #3a4d66;
+  --bg: #15181c;
+  --bar-bg: #1b1f24;
+  --shadow: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); text-decoration: underline; }
+
+h1, h2, h3 { font-family: Montserrat, sans-serif; line-height: 1.2; }
+
+/* ---------- Top bar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bar-bg);
+  box-shadow: 0 1px 6px var(--shadow);
+}
+.navbar .inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+.navbar .brand {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--text);
+}
+.navbar .brand:hover { text-decoration: none; color: var(--text); }
+.navbar nav a { color: var(--nav); margin-right: 22px; font-size: 16px; }
+.navbar nav a.active { color: var(--link); font-weight: 500; }
+.theme-toggle {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--nav);
+  font-size: 16px;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--link); border-color: var(--link); }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 18px 20px 30px;
+}
+
+/* ---------- Home page: profile card + biography ---------- */
+.home {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.card { text-align: center; }
+.card img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.card h1 { font-weight: 500; font-size: 26px; margin: 18px 0 6px; }
+.card .role { font-family: Montserrat, sans-serif; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.icons { margin-top: 22px; display: flex; justify-content: center; gap: 18px; align-items: center; }
+.icons a { font-size: 30px; color: var(--link); line-height: 1; }
+.icons a:hover { text-decoration: none; opacity: .75; }
+.icons .cv { font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px; }
+
+.bio h2 { font-weight: 400; font-size: 44px; margin: 0 0 14px; }
+.bio p { margin: 0 0 14px; }
+
+/* Optional Interests / Education block (not currently shown on the home page) */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 34px; }
+.cols h3 { font-weight: 700; font-size: 24px; margin: 0 0 10px; }
+.cols ul { margin: 0; padding-left: 22px; }
+.cols li { margin-bottom: 4px; }
+.edu { list-style: none; padding: 0 !important; }
+.edu li { display: grid; grid-template-columns: 30px 1fr; margin-bottom: 10px; }
+.edu i { color: var(--muted); margin-top: 5px; }
+.edu .school { color: var(--muted); font-size: 15px; }
+
+/* ---------- Research page ---------- */
+main.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 60px;
+}
+main.page h1 { font-weight: 400; font-size: 44px; margin: 0 0 16px; }
+main.page h2 {
+  font-weight: 700;
+  font-size: 26px;
+  margin: 44px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.jump { font-size: 15px; color: var(--muted); }
+.jump a { margin-right: 16px; }
+
+.entry { margin: 0 0 26px; }
+.entry .title { font-weight: 500; font-size: 18px; line-height: 1.45; }
+.entry .authors { margin-top: 3px; font-size: 16px; }
+.entry .authors b { font-weight: 500; }
+.entry .meta { color: var(--muted); font-size: 15px; }
+
+.toggles { margin-top: 6px; font-size: 14px; }
+.toggles .plain { margin-right: 12px; }
+.toggles button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--link);
+  background: none;
+  border: 1px solid var(--pill);
+  border-radius: 14px;
+  padding: 2px 11px;
+  margin: 0 6px 4px 0;
+  cursor: pointer;
+}
+.toggles button:hover { border-color: var(--link); }
+.toggles button[aria-expanded="true"] { background: var(--link); border-color: var(--link); color: #fff; }
+
+.panel {
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 4px 4px 0;
+  font-size: 15px;
+}
+.js .panel { display: none; }
+.js .panel.open { display: block; }
+.panel ul.inline { list-style: none; margin: 0; padding: 0; }
+.panel ul.inline li { display: inline; }
+.panel ul.inline li:not(:last-child)::after { content: " \00b7 "; color: var(--muted); }
+.panel p { margin: 0; }
+
+/* Abstract with key figures beside it (click a figure to enlarge) */
+.js .panel.has-figs.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+/* Alternative layout (research-thumbs.html): small figure always visible beside each title,
+   and the full figures sit in a row under the abstract */
+.entry { overflow: hidden; }
+.thumb { float: right; width: 168px; margin: 2px 0 8px 20px; padding: 0; background: #fff; border: 1px solid var(--rule); border-radius: 4px; cursor: zoom-in; position: relative; }
+.thumb img { display: block; width: 100%; border-radius: 4px; }
+.thumb:hover { border-color: var(--link); box-shadow: 0 2px 10px var(--shadow); }
+.thumb .count { position: absolute; right: 5px; bottom: 5px; font-size: 11px; background: rgba(0,0,0,.65); color: #fff; padding: 1px 6px; border-radius: 8px; }
+.thumbs .panel { clear: both; }
+.thumbs .js .panel.has-figs.open, .js .thumbs .panel.has-figs.open { display: block; }
+.thumbs .panel .figs { flex-direction: row; margin-top: 12px; }
+.thumbs .panel .figs figure { flex: 1 1 0; min-width: 0; }
+.panel .figs { display: flex; flex-direction: column; gap: 12px; }
+.panel figure { margin: 0; }
+.panel figure img { display: block; width: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 4px; cursor: zoom-in; transition: box-shadow .15s; }
+.panel figure img:hover { box-shadow: 0 2px 10px var(--shadow); border-color: var(--link); }
+.panel figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .82); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: min(1100px, 100%); max-height: 82vh; background: #fff; border-radius: 4px; }
+.lightbox p { color: #eee; font-size: 15px; margin: 12px 0 0; max-width: 1100px; text-align: center; }
+.lightbox .nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 44px; padding: 10px; }
+.lightbox .prev { left: 10px; } .lightbox .next { right: 10px; }
+.lightbox button { background: none; border: 0; color: #fff; cursor: pointer; }
+.lightbox .close { position: absolute; top: 14px; right: 18px; font-size: 30px; }
+
+/* ---------- Smaller windows and phones: photo, name, and links first, then the bio ---------- */
+@media (max-width: 900px) {
+  .thumb { width: 120px; margin-left: 14px; }
+  .thumbs .panel .figs { flex-direction: column; }
+  .js .panel.has-figs.open { grid-template-columns: 1fr; }
+  .panel .figs { flex-direction: row; flex-wrap: wrap; }
+  .panel .figs figure { flex: 1 1 220px; }
+  .home { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
+  .card img { width: 200px; height: 200px; }
+  .bio h2 { font-size: 34px; }
+  .cols { grid-template-columns: 1fr; gap: 20px; }
+  main.page h1 { font-size: 36px; }
+}
+@media (max-width: 520px) {
+  .navbar .inner { gap: 12px; padding: 0 12px; flex-wrap: nowrap; }
+  .navbar nav { white-space: nowrap; }
+  .theme-toggle { width: 32px; height: 32px; font-size: 14px; flex: none; }
+  .navbar .brand { font-size: 16px; white-space: nowrap; }
+  .navbar nav a { margin-right: 10px; font-size: 15px; }
+  .home, main.page { padding-left: 16px; padding-right: 16px; }
+  .card h1 { white-space: normal; }
+  body { font-size: 16px; }
+}
