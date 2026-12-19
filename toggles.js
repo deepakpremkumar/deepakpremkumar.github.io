@@ -37,6 +37,7 @@ function openFigures(links, start) {
   var img = box.querySelector('img'), cap = box.querySelector('p');
   function show() {
     img.src = links[n].href;
+    var src = links[n].querySelector('img'); img.alt = src ? src.alt : '';
     var c = links[n].parentNode.querySelector('figcaption');
     cap.textContent = c ? c.textContent : '';
     box.querySelectorAll('.dots span').forEach(function (d, i) { d.className = i === n ? 'on' : ''; });
